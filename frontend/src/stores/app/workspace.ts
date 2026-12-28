@@ -1,6 +1,6 @@
 import { create as createProto } from "@bufbuild/protobuf";
 import { FieldMaskSchema } from "@bufbuild/protobuf/wkt";
-import { createContextValues } from "@connectrpc/connect";
+import { Code, ConnectError, createContextValues } from "@connectrpc/connect";
 import dayjs from "dayjs";
 import semver from "semver";
 import {
@@ -601,7 +601,12 @@ export const createWorkspaceSlice: AppSliceCreator<WorkspaceSlice> = (
     getOrFetchSettingByName: async (name, silent = false) => {
       const resourceName = `${settingNamePrefix}${Setting_SettingName[name]}`;
       const cached = get().settingsByName[resourceName];
-      return cached ?? get().fetchSettingByName(name, silent);
+      return (
+        cached ??
+        get()
+          .fetchSettingByName(name, silent)
+          .catch(() => undefined)
+      );
     },
 
     fetchSettingByName: async (name, silent = false) => {
@@ -630,13 +635,16 @@ export const createWorkspaceSlice: AppSliceCreator<WorkspaceSlice> = (
           });
           return response;
         })
-        .catch(() => {
+        .catch((error) => {
           set((state) => {
             const { [resourceName]: _, ...settingRequests } =
               state.settingRequests;
             return { settingRequests };
           });
-          return undefined;
+          if (error instanceof ConnectError && error.code === Code.NotFound) {
+            return undefined;
+          }
+          throw error;
         });
       set((state) => ({
         settingRequests: {
