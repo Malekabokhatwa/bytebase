@@ -4467,7 +4467,6 @@
             "title": "Manage workspace settings"
           }
         },
-        "show-floor": "Show what no policy allows",
         "show-refused": "Show {{refused}} not allowed",
         "tier": {
           "read": "read",
