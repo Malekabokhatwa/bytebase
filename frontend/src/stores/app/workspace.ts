@@ -601,7 +601,11 @@ export const createWorkspaceSlice: AppSliceCreator<WorkspaceSlice> = (
     getOrFetchSettingByName: async (name, silent = false) => {
       const resourceName = `${settingNamePrefix}${Setting_SettingName[name]}`;
       const cached = get().settingsByName[resourceName];
-      if (cached) return cached;
+      return cached ?? get().fetchSettingByName(name, silent);
+    },
+
+    fetchSettingByName: async (name, silent = false) => {
+      const resourceName = `${settingNamePrefix}${Setting_SettingName[name]}`;
       const pending = get().settingRequests[resourceName];
       if (pending) return pending;
 
