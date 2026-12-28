@@ -4373,7 +4373,7 @@
         "example": "Enumera todos los proyectos de mi instancia de Bytebase"
       },
       "ladder": {
-        "count": "{{allowed}} de {{total}} permitidas",
+        "count": "{{allowed}} de {{total}}",
         "disabled": "No se permite nada; ninguna sesión MCP puede conectarse.",
         "docs-link": "Qué cubre cada capacidad",
         "floor": {
@@ -4385,7 +4385,6 @@
           "databases": "Acceso a bases de datos",
           "workspace": "Administración del workspace"
         },
-        "group-count": "{{allowed}} de {{total}}",
         "heading": "Qué permite esta política",
         "mark": {
           "allowed": "Permitido",
