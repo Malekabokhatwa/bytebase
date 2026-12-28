@@ -3028,7 +3028,15 @@
           }
         },
         "unverified": "Bytebase can't confirm this request comes from {{clientName}}. If you didn't start it, select Cancel.",
-        "write-caution": "An AI session with write access makes real changes, including to users, roles and sign-in. In clients that can't ask for confirmation, write queries and rollouts run without asking. Approve only on a machine you control."
+        "write-caution": {
+          "changes": "An AI session with write access makes real changes.",
+          "changes-identity": "An AI session with write access makes real changes, including to users, roles and sign-in.",
+          "text": "{{changes}} {{unasked}} Approve only on a machine you control.",
+          "text-asked": "{{changes}} Approve only on a machine you control.",
+          "unasked-both": "In clients that can't ask for confirmation, write queries and rollouts run without asking.",
+          "unasked-queries": "In clients that can't ask for confirmation, write queries run without asking.",
+          "unasked-rollouts": "In clients that can't ask for confirmation, rollouts run without asking."
+        }
       },
       "title": "Connect {{clientName}} to Bytebase",
       "workspace-label": "Workspace"
@@ -4377,7 +4385,7 @@
           "databases": "Database access",
           "workspace": "Workspace administration"
         },
-        "heading": "What this policy allows",
+        "heading": "Capabilities",
         "mark": {
           "allowed": "Allowed",
           "refused": "Not allowed"
@@ -4417,7 +4425,7 @@
             "title": "Manage projects"
           },
           "propose": {
-            "title": "Propose and roll out database changes"
+            "title": "Propose database changes"
           },
           "read-audit-log": {
             "title": "Read the audit log"
@@ -4425,17 +4433,23 @@
           "read-changes": {
             "title": "Read plans, rollouts, issues and access grants"
           },
-          "read-databases": {
-            "title": "Read database schemas and data"
-          },
           "read-policies": {
             "title": "Read users, accounts, roles, policies and settings"
+          },
+          "read-schemas": {
+            "title": "Read database schemas"
           },
           "read-workspace": {
             "title": "Read workspace basics: projects, instances and databases"
           },
           "request-access": {
             "title": "Request access grants and project roles"
+          },
+          "roll-out": {
+            "title": "Roll out database changes"
+          },
+          "run-queries": {
+            "title": "Run read-only queries"
           },
           "run-statements": {
             "title": "Run DML and DDL statements"
@@ -4454,6 +4468,7 @@
           }
         },
         "summary": {
+          "customized": "{{allowed}} of {{total}} capabilities allowed",
           "read-only": "Read schemas, data, plans, rollouts, issues, access grants, projects, instances, databases, the audit log, users, roles, policies and settings; a request carrying anything that cannot be shown to be a read is refused, and query results are not exported",
           "read-write": "Read everything Read-only reads; run statements, export, propose and roll out changes, approve, request access and project roles, and manage data access, saved queries, instances, databases, projects, users, roles, sign-in, settings and policies"
         },
@@ -4465,11 +4480,22 @@
       "policy": {
         "audit": "All operations executed via MCP will be recorded in the audit log.",
         "bound": "Every MCP session is limited by the connected user's Bytebase permissions.",
+        "capabilities": {
+          "about": "About {{row}}",
+          "always-on": "Always on. An AI tool needs this to find anything.",
+          "names-readable": "A query can still read table and column names.",
+          "needs": "Needs {{row}}, which is off.",
+          "own-rollout": "Bytebase can still roll out an approved change by itself, where the environment is set to do so."
+        },
         "current": "Current policy: {{mode}}",
         "description": "{{bound}} {{audit}}",
         "edit": "Edit policy",
         "loading": "Reading the access policy…",
         "mode": {
+          "customized": {
+            "caption": "Choose each capability",
+            "title": "Customized"
+          },
           "disabled": {
             "best-for": "Best for: keeping MCP off until you are ready to turn it on.",
             "caption": "No sessions can connect",

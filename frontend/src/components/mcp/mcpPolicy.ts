@@ -1,4 +1,10 @@
-import { Eye, type LucideIcon, PencilLine, Unplug } from "lucide-react";
+import {
+  Eye,
+  type LucideIcon,
+  PencilLine,
+  SlidersHorizontal,
+  Unplug,
+} from "lucide-react";
 import type { BadgeProps } from "@/components/ui/badge";
 import {
   type MCPSetting,
@@ -8,7 +14,8 @@ import {
 export type MCPMode =
   | MCPSetting_Capability.DISABLED
   | MCPSetting_Capability.READ_ONLY
-  | MCPSetting_Capability.READ_WRITE;
+  | MCPSetting_Capability.READ_WRITE
+  | MCPSetting_Capability.CUSTOMIZED;
 
 /**
  * A mode that admits MCP sessions. Anything describing what a session may do —
@@ -18,7 +25,8 @@ export type MCPMode =
  */
 export type MCPServingMode =
   | MCPSetting_Capability.READ_ONLY
-  | MCPSetting_Capability.READ_WRITE;
+  | MCPSetting_Capability.READ_WRITE
+  | MCPSetting_Capability.CUSTOMIZED;
 
 /**
  * How a mode identifies itself wherever it appears: the locale-key stem, the
@@ -46,17 +54,23 @@ export const MCP_MODE_PRESENTATION: Record<
     icon: PencilLine,
     badge: "warning",
   },
+  [MCPSetting_Capability.CUSTOMIZED]: {
+    key: "customized",
+    icon: SlidersHorizontal,
+    badge: "default",
+  },
 };
 
 /**
- * The ceilings an admin picks between, least to most capable. The bundle's copy
- * of the serving table the gate evaluates (`mcpServingClasses`,
- * backend/api/auth/mcp_ceiling.go).
+ * The ceilings an admin picks between: the fixed ones from least to most
+ * capable, then the one they fill in. The bundle's copy of the serving table
+ * the gate evaluates (`mcpServingClasses`, backend/api/auth/mcp_ceiling.go).
  */
 export const MCP_CAPABILITY_CHOICES: readonly MCPMode[] = [
   MCPSetting_Capability.DISABLED,
   MCPSetting_Capability.READ_ONLY,
   MCPSetting_Capability.READ_WRITE,
+  MCPSetting_Capability.CUSTOMIZED,
 ];
 
 export const isMCPMode = (
@@ -75,7 +89,8 @@ export const isServingMode = (
   capability: MCPSetting_Capability | undefined
 ): capability is MCPServingMode =>
   capability === MCPSetting_Capability.READ_ONLY ||
-  capability === MCPSetting_Capability.READ_WRITE;
+  capability === MCPSetting_Capability.READ_WRITE ||
+  capability === MCPSetting_Capability.CUSTOMIZED;
 
 /** The locale keys a mode's strings are stored under, built in one place. */
 export const mcpSummaryKey = (mode: MCPServingMode): string =>
